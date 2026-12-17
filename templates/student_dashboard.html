@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Dashboard</h1>
+
+    <h2>Welcome, {{ student['name'] }}!</h2>
+
+    <hr>
+
+    <h3>Personal Details</h3>
+
+    <p><b>Name:</b> {{ student['name'] }}</p>
+    <p><b>Email:</b> {{ student['email'] }}</p>
+    <p><b>Phone:</b> {{ student['phone'] }}</p>
+
+    <hr>
+
+    <h3>Academic Details</h3>
+
+    <p><b>Percentage:</b>
+        {{ student['percentage'] if student['percentage'] is not none else 'Not Provided' }}%
+    </p>
+
+    <p><b>Annual Income:</b>
+        {% if student['annual_income'] is not none %}
+            ₹{{ student['annual_income'] }}
+        {% else %}
+            Not Provided
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h3>Update Academic Details</h3>
+
+    <form method="POST" action="/student/academic-details">
+
+        <label>Percentage (%)</label>
+
+        <input type="number"
+               name="percentage"
+               min="0"
+               max="100"
+               step="0.01"
+               placeholder="Enter your percentage"
+               required>
+
+        <label>Annual Family Income (₹)</label>
+
+        <input type="number"
+               name="annual_income"
+               min="0"
+               step="0.01"
+               placeholder="Enter annual income"
+               required>
+
+        <button type="submit">Save Academic Details</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Eligibility Status</h3>
+
+    <p>
+        <b>
+        {{ student['eligibility'] or 'Not Evaluated Yet' }}
+        </b>
+    </p>
+
+    <hr>
+
+    <p>Scholarship Eligibility Check Register</p>
+
+</div>
+
+</body>
+</html>

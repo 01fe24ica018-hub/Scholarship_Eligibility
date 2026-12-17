@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarship Eligibility Check Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263248;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #102b55;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #7dd3fc;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 440px;
+            padding: 85px 8%;
+            background: linear-gradient(120deg, #102b55, #2563a8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #e0edff;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            padding: 13px 24px;
+            margin: 5px 8px 5px 0;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: #ffffff;
+            color: #17447e;
+        }
+
+        .secondary-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 30px;
+            border-radius: 18px;
+            width: 280px;
+            text-align: center;
+        }
+
+        .hero-card .symbol {
+            font-size: 65px;
+            margin-bottom: 12px;
+        }
+
+        /* General sections */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 29px;
+            color: #153967;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+        .about {
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Feature cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px 18px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .feature-card .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #17447e;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Criteria */
+        .criteria {
+            background: white;
+        }
+
+        .criteria-box {
+            max-width: 750px;
+            margin: auto;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 28px;
+            border-radius: 10px;
+        }
+
+        .criteria-box p {
+            margin: 12px 0;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            background: #2563eb;
+            color: white;
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            background: #e4efff;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #17447e;
+            color: white;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 7px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #102b55;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .cards, .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">🎓 Scholarship Register</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#engines">Our Engines</a>
+        <a href="#criteria">Criteria</a>
+        <a href="/login">Login</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+
+    <div class="hero-content">
+        <h1>Scholarship Eligibility
+            Check Register</h1>
+
+        <p>
+            A simple and efficient platform to register students,
+            manage academic details and check scholarship eligibility.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/register" class="primary-btn">
+                Student Registration
+            </a>
+
+            <a href="/login" class="secondary-btn">
+                Student Login
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="symbol">🎓</div>
+        <h2>Education for Everyone</h2>
+        <p>Check your scholarship eligibility easily and efficiently.</p>
+    </div>
+
+</div>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">About Our Project</h2>
+
+    <p class="section-description">
+        Making scholarship eligibility checking easier.
+    </p>
+
+    <div class="about">
+        <p>
+            The Scholarship Eligibility Check Register is a web-based
+            application developed to manage student registration,
+            academic information and scholarship eligibility.
+
+            It helps students understand their eligibility status
+            and allows administrators to manage student records
+            efficiently.
+        </p>
+    </div>
+</section>
+
+<!-- Four Engines -->
+<section id="engines" style="background:#eaf1fa;">
+
+    <h2 class="section-title">Our Four Engines</h2>
+
+    <p class="section-description">
+        The project is developed using four main engines.
+    </p>
+
+    <div class="cards">
+
+        <div class="feature-card">
+            <div class="icon">📝</div>
+            <h3>Engine 1</h3>
+            <p>Student registration and database management.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">👤</div>
+            <h3>Engine 2</h3>
+            <p>Student login and personal dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Engine 3</h3>
+            <p>Eligibility checking and admin dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⚙️</div>
+            <h3>Engine 4</h3>
+            <p>Data validation, reports and testing.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Eligibility Criteria -->
+<section id="criteria" class="criteria">
+
+    <h2 class="section-title">Eligibility Criteria</h2>
+
+    <p class="section-description">
+        Current sample eligibility rules used in this project.
+    </p>
+
+    <div class="criteria-box">
+
+        <h3>Scholarship Requirements</h3>
+
+        <p>✓ Minimum percentage: 60%</p>
+
+        <p>✓ Maximum annual family income: ₹2,50,000</p>
+
+        <p>✓ Student academic details must be provided.</p>
+
+        <p>
+            Students meeting both percentage and income
+            conditions are marked Eligible.
+        </p>
+
+        <p>
+            <strong>Note:</strong> These are the project's
+            current sample rules, not universal scholarship criteria.
+        </p>
+
+    </div>
+</section>
+
+<!-- How it works -->
+<section>
+
+    <h2 class="section-title">How It Works</h2>
+
+    <p class="section-description">
+        Three simple steps to check eligibility.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Register</h3>
+            <p>Create your student account.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Enter Details</h3>
+            <p>Provide your academic percentage and family income.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Check Eligibility</h3>
+            <p>View your scholarship eligibility status after evaluation.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+
+    <h2>Start Your Scholarship Journey</h2>
+
+    <p>Register today and check your eligibility status.</p>
+
+    <a href="/register">Register Now</a>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+    <h3>Scholarship Eligibility Check Register</h3>
+
+    <p>Student Registration | Eligibility Checking | Admin Management</p>
+
+    <p>© 2026 Scholarship Eligibility Check Register</p>
+
+</footer>
+
+</body>
+</html>
