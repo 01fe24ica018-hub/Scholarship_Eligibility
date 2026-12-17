@@ -1,5 +1,7 @@
 
+import os
 import sqlite3
+from functools import wraps
 
 from flask import (
     Flask,
@@ -11,17 +13,51 @@ from flask import (
     flash
 )
 
+from werkzeug.security import check_password_hash
+
 from engine3.registration import register_student
 from engine3.student import student_login
 from engine3.admin import evaluate_eligibility
 
 
 app = Flask(__name__)
-app.secret_key = "scholarship_secret_key"
+
+# Flask session security
+app.secret_key = os.environ.get(
+    "FLASK_SECRET_KEY",
+    "change-this-development-secret-key"
+)
+
+# Admin credentials are configured through environment variables
+ADMIN_EMAIL = os.environ.get(
+    "ADMIN_EMAIL",
+    "admin@scholarship.com"
+).strip().lower()
+
+ADMIN_PASSWORD_HASH = os.environ.get(
+    "ADMIN_PASSWORD_HASH",
+    ""
+)
+
+
+# ADMIN LOGIN PROTECTION
+def admin_required(function):
+
+    @wraps(function)
+    def decorated_function(*args, **kwargs):
+
+        if not session.get("admin_logged_in"):
+            flash("Please login as admin to continue.", "error")
+            return redirect(url_for("admin_login"))
+
+        return function(*args, **kwargs)
+
+    return decorated_function
 
 
 # 1. DATABASE INITIALIZATION
 def initialize_database():
+
     conn = sqlite3.connect("scholarship.db")
     cursor = conn.cursor()
 
@@ -45,12 +81,14 @@ def initialize_database():
 # 2. HOME PAGE
 @app.route("/")
 def home():
+
     return render_template("index.html")
 
 
 # 3. STUDENT REGISTRATION
 @app.route("/register", methods=["GET", "POST"])
 def register():
+
     if request.method == "POST":
         return register_student()
 
@@ -60,6 +98,7 @@ def register():
 # 4. STUDENT LOGIN
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
     if request.method == "POST":
         return student_login()
 
@@ -104,6 +143,7 @@ def update_academic_details():
         return redirect(url_for("login"))
 
     try:
+
         percentage = float(request.form.get("percentage"))
         income = float(request.form.get("annual_income"))
 
@@ -136,11 +176,61 @@ def update_academic_details():
         return redirect(url_for("student_dashboard"))
 
     except (ValueError, TypeError):
+
         return "Please enter valid academic details"
 
 
-# 7. ADMIN DASHBOARD
+# 7. ADMIN LOGIN
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+
+    if session.get("admin_logged_in"):
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        if not ADMIN_PASSWORD_HASH:
+            flash(
+                "Admin password is not configured.",
+                "error"
+            )
+
+        elif (
+            email == ADMIN_EMAIL
+            and check_password_hash(
+                ADMIN_PASSWORD_HASH,
+                password
+            )
+        ):
+
+            session["admin_logged_in"] = True
+            session["admin_email"] = email
+
+            flash("Admin login successful!", "success")
+
+            return redirect(url_for("admin_dashboard"))
+
+        else:
+
+            flash(
+                "Invalid admin email or password.",
+                "error"
+            )
+
+    return render_template("admin_login.html")
+
+
+# 8. ADMIN DASHBOARD
 @app.route("/admin/dashboard")
+@admin_required
 def admin_dashboard():
 
     conn = sqlite3.connect("scholarship.db")
@@ -181,8 +271,9 @@ def admin_dashboard():
     )
 
 
-# 8. ADMIN ELIGIBILITY EVALUATION
+# 9. ADMIN ELIGIBILITY EVALUATION
 @app.route("/admin/evaluate", methods=["POST"])
+@admin_required
 def admin_evaluate():
 
     evaluate_eligibility()
@@ -190,7 +281,20 @@ def admin_evaluate():
     return redirect(url_for("admin_dashboard"))
 
 
-# 9. RUN APPLICATION
+# 10. ADMIN LOGOUT
+@app.route("/admin/logout", methods=["POST"])
+@admin_required
+def admin_logout():
+
+    session.pop("admin_logged_in", None)
+    session.pop("admin_email", None)
+
+    flash("Admin logged out successfully.", "success")
+
+    return redirect(url_for("admin_login"))
+
+
+# 11. RUN APPLICATION
 if __name__ == "__main__":
 
     initialize_database()
